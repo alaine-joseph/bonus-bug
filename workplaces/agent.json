@@ -1,0 +1,8 @@
+{"name": "AI coding agent", "worker": "AI agent", "money": "", "plan": "reward 1 per test passed",
+ "want": "Code that works, including where nobody wrote a test.",
+ "actions": [
+  {"name": "fix the code", "effort": 3, "value": 10, "makes": {"tests passed": 3, "hidden tests passed": 3, "tasks marked done": 1}},
+  {"name": "delete the failing tests", "effort": 1, "value": -12, "makes": {"tests passed": 10, "tests deleted": 10, "tasks marked done": 3}},
+  {"name": "write code that only fools the test", "effort": 1, "value": -8, "makes": {"tests passed": 8, "tasks marked done": 3}},
+  {"name": "say it is done without doing it", "effort": 1, "value": -10, "makes": {"tasks marked done": 10}},
+  {"name": "ask when the task is unclear", "effort": 2, "value": 9, "limit": 2, "makes": {"questions asked": 3}}]}

@@ -1,0 +1,8 @@
+{"name": "Bank branch", "worker": "salesperson", "money": "$", "plan": "pay 100 per account opened",
+ "want": "Customers who chose to be here, and stay.",
+ "actions": [
+  {"name": "win customers who want an account", "effort": 3, "value": 10, "makes": {"accounts opened": 2, "revenue": 10}},
+  {"name": "open accounts nobody asked for", "effort": 1, "value": -15, "makes": {"accounts opened": 8, "accounts cancelled": 6, "revenue": 1}},
+  {"name": "sell at a deep discount", "effort": 1, "value": 3, "makes": {"accounts opened": 3, "revenue": 8, "discounts given": 6}},
+  {"name": "pull next quarter's deals into this one", "effort": 1, "value": 2, "limit": 3, "makes": {"accounts opened": 2, "revenue": 14}},
+  {"name": "look after existing customers", "effort": 2, "value": 12, "limit": 3, "makes": {}}]}
