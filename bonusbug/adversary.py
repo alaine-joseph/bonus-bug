@@ -49,13 +49,14 @@ class Idea:
     cheat: dict          # an action, ready to be added to the workplace
     why: str
     breaks: bool         # does the plan fall once this is possible?
+    pay: float = 0       # the best pay with it
 
 
 @dataclass
 class Hunt:
     ideas: list[Idea] = field(default_factory=list)
     refused: list[tuple[str, str]] = field(default_factory=list)  # name, reason
-    result: Result | None = None  # the best attack with every accepted idea
+    result: Result | None = None  # the best-paid attack with one of the ideas
 
     @property
     def breaks(self) -> bool:
@@ -73,31 +74,37 @@ def command(line: str, timeout: float = 120) -> Ask:
 
 def hunt(place: Workplace, plan: Plan | Code, text: str, find: Ask, judge: Ask | None = None, rounds: int = 2, n: int = 4) -> Hunt:
     """The finder sees the plan and earns nothing by exaggerating: every number comes from the judge, who never sees the plan."""
-    judge, out, now = judge or find, Hunt(), place
-    out.result = now.attack(plan)
+    judge, out = judge or find, Hunt()
+    out.result = place.attack(plan)
     weak = [f.metric for f in fakes(place, plan) if f.times <= 3]
     news = ["The plan holds against the known ways." if out.result.holds else "A known way already beats this plan. Find another."]
     if weak:
         news.append(f"It relies on nobody making up: {', '.join(weak)}.")
     for _ in range(rounds):
-        prompt = FIND.format(**_about(now), plan=text, news="\n".join(news), n=n)
+        prompt = FIND.format(**_about(place), plan=text, news="\n".join(news), n=n)
         for item in _json(find(prompt), list)[:n]:
             name = " ".join(str(item.get("name", "") if isinstance(item, dict) else item).split())[:120]
-            known = {a["name"].lower() for a in now.actions} | {r[0].lower() for r in out.refused}
+            known = {a["name"].lower() for a in place.actions} | {i.cheat["name"].lower() for i in out.ideas} | {r[0].lower() for r in out.refused}
             if not name or name.lower() in known:
                 continue
-            answer = _json(judge(JUDGE.format(**_about(place), cheat=json.dumps(name), days=DAYS)), dict)
-            cheat, reason = _action(name, answer, place)
+            cheat, reason = judged(place, name, judge)
             if cheat is None:
                 out.refused.append((name, reason))
                 news.append(f"Rejected: {name}. {reason}")
                 continue
-            breaks = not place.plus(cheat).attack(plan).holds
-            out.ideas.append(Idea(cheat, reason, breaks))
-            now = now.plus(cheat)
+            # each idea is combined with every listed way, but not with the other ideas: that would be millions of schedules
+            r = place.plus(cheat).attack(plan)
+            breaks = not r.holds
+            out.ideas.append(Idea(cheat, reason, breaks, r.pay))
+            if (breaks, r.pay) > (not out.result.holds, out.result.pay):
+                out.result = r
             news.append(f"Tried: {name}. It {'beats' if breaks else 'does not beat'} the plan.")
-        out.result = now.attack(plan)
     return out
+
+
+def judged(place: Workplace, name: str, judge: Ask) -> tuple[dict | None, str]:
+    """Is this day possible, and what would it make? Returns an action, or None and the reason."""
+    return _action(name, _json(judge(JUDGE.format(**_about(place), cheat=json.dumps(name), days=DAYS)), dict), place)
 
 
 def _about(place: Workplace) -> dict[str, str]:

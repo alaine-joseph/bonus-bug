@@ -62,9 +62,9 @@ A test adds the cheat to the workplace for real and checks that the plan breaks 
 
 1. **The finder** gets the workplace, the plan, the numbers that the plan relies on, and what was tried before. It returns names of cheats, and no numbers.
 2. **The judge** gets the workplace and one name. It doesn't see the plan and isn't told why it is asked. It says whether this is possible, and what a day of it produces.
-3. **The engine** checks the answer. Unknown numbers, negative ones, and more than twenty times the best known day are refused. The rest is added, and every combination is tried again.
+3. **The engine** checks the answer. Unknown numbers, negative ones, and more than twenty times the best known day are refused. The new cheat is then combined with every listed way to spend a day. New cheats are not combined with each other, because that would mean millions of schedules.
 
-The two calls are separate because a finder that also sets the numbers can win by exaggerating. For more independence, use another model with `--judge`. `--save` writes the workplace with the new cheats to a file, so that a person can review it.
+The two calls are separate because a finder that also sets the numbers can win by exaggerating. For more independence, use another model with `--judge`. `--save` writes the workplace with up to three of the cheats that break the plan to a file, so that a person can review it.
 
 Your command gets the prompt on standard input. The prompt contains your workplace and your plan, so choose a model you trust with them.
 
@@ -94,7 +94,9 @@ A misspelled check or action is an error, because it would always pass. The exit
 
 ## Can it warn about a hidden cheat?
 
-`python -m evals.unseen` hides each listed cheat in turn and looks for plans that hold only while it is hidden. The README has the results. With `--ai`, a model also has to find a way to break those plans. That hasn't been run with a real model.
+`python -m evals.unseen` hides each listed cheat in turn and looks for plans that hold only while it is hidden. The README has the results. With `--ai`, a model gets one plan for each hidden cheat, and the eight strongest plans I know. It runs the finder and the judge for each, in up to two rounds of four ideas. It also checks the judge with eight impossible days and eight useful ones.
+
+`evals/claude.json` holds one full run with Claude, from December 2026: every idea, number and refusal. An earlier run of the first part, without the eight strongest plans, also gave 13 of 13. Whether a hidden cheat was found again is my own reading of the ideas. A model may also know some of these cases from its training.
 
 ## The files
 
@@ -108,6 +110,7 @@ A misspelled check or action is an error, because it would always pass. The exit
 | `workplaces/*.json` | The eight workplaces. `real` holds the source of a real case |
 | `examples/` | Tests for four plans and two AI rewards |
 | `evals/unseen.py` | The test with hidden cheats |
+| `evals/claude.json` | The answers of a real model |
 | `survey.py` | Counts how many simple plans hold |
 | `build_docs.py` | Copies the engine and data into `docs/`. A test fails if the copy is out of date |
 
@@ -124,5 +127,5 @@ A misspelled check or action is an error, because it would always pass. The exit
 ## What I would add next
 
 1. Workplaces built with people who do those jobs.
-2. The hidden-cheat test with several real models.
+2. The hidden-cheat test with several models, and people who judge the ideas.
 3. Teams that agree on a cheat together.

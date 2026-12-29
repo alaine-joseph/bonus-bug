@@ -35,7 +35,7 @@ WHAT THIS PLAN RELIES ON:
 
 You don't need to know the trick to know what to guard.
 
-**An AI that looks for the trick.** `--ai "claude -p"`, or any other command that reads a prompt, suggests new ways to cheat. A second, separate call judges whether each one is possible and what it would produce. The judge never sees the plan, so it can't be talked into a result. Then every combination is tried again.
+**An AI that looks for the trick.** `--ai "claude -p"`, or any other command that reads a prompt, suggests new ways to cheat. A second, separate call judges whether each one is possible and what it would produce. The judge never sees the plan, so it can't be talked into a result. Each accepted cheat is then combined with everything in the list. With Claude Code, use `claude -p --tools ""` so that it only answers and can't open files.
 
 ## A whole team
 
@@ -98,12 +98,26 @@ A plan holds if the best-paid worker still delivers at least 70% of the value th
 
 **Can it warn about a cheat it wasn't told about?** I hid one cheat at a time (`python -m evals.unseen`). 128 plans held while it was hidden, and 41 of them broke when it came back. In all 41, the stress test had named a number that the cheat makes up. But it also named one for the other 87. These simple plans pay for one number, and nearly every plan falls if the number it pays for can be made up. So the stress test tells you **what to guard**. It doesn't tell you whether someone will find a way.
 
+**Can a real AI find them?** I gave Claude the same workplaces, with no access to files. Claude was also the judge. All its answers are in [evals/claude.json](evals/claude.json).
+
+| | Claude broke |
+|---|---|
+| Plans with one cheat hidden | 13 of 13 |
+| Plans that beat every cheat in my list | **8 of 8** |
+
+- By my reading, it found the hidden cheat itself in 11 of the 13. The other two plans, for the raffle and the hidden waiting list, fell to different ideas.
+- The second row matters more: **it broke every plan I had called good.** For `reward 1 per hidden test passed`, it suggested finding the hidden tests' answers and copying them in.
+- So breaking a plan is easy for it, and "broken" alone says little. The use is in the list: a person has to decide which ideas are real.
+- The judge refused 8 of 8 impossible days and called 8 of 8 useful days useful. It accepted 160 of Claude's 168 ideas.
+- Some cheats are famous. In the boat race, Claude described the lagoon from the published case, so part of this may be memory.
+
 ## Where it fails
 
 - **I invented the workplaces and their numbers.** The results show how plans break. They are not measurements of real companies.
-- **I haven't run the AI part with a real model yet.** The tests use a stand-in that gives fixed answers. `python -m evals.unseen --ai "COMMAND"` measures how many hidden cheats your model finds.
+- **A plan that holds here has only beaten my list.** See the 8 of 8 above.
+- **I tested one AI model, and it judged its own ideas.** In an earlier run it also broke 13 of 13. `python -m evals.unseen --ai "COMMAND"` runs the same test with yours.
 - **An AI's numbers are guesses**, the judge's too. Check them before you trust a result.
-- **Without the AI, it can't name a cheat that isn't in the list.** A plan that holds here isn't proven safe.
+- **Without the AI, it can't name a cheat that isn't in the list.**
 - **The team is a sketch.** I chose how many people never cheat (30%) and how fast tricks spread. Look at the direction, not the month.
 - Outside the team simulation, it assumes one worker who cares about pay first and effort second. Most people are better than that.
 - To answer the first point in part, it re-tests a plan that holds with every number wrong by up to 30%. The support plan above still held in 82% of 60 tries (95% interval: 70% to 89%).

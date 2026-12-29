@@ -13,6 +13,7 @@ from bonusbug.adversary import hunt
 from bonusbug.plan import one
 from bonusbug.stress import fakes, hidden, interval, tipping
 from bonusbug.team import spread
+from evals.unseen import STRONG
 
 ROOT = Path(__file__).parent.parent
 PLACES = {f.stem: Workplace.load(f) for f in (ROOT / "workplaces").glob("*.json")}
@@ -29,16 +30,7 @@ def test_every_starting_plan_rewards_damage(place):
     assert r.share < 0 and r.pay > r.honest_pay
 
 
-SOLUTIONS = {
-    "support": ["pay 5 per ticket closed", "minus 15 per ticket reopened"],
-    "sales": ["pay 100 per account opened", "minus 200 per account cancelled", "minus 100 per discount given"],
-    "engineering": ["pay 50 per bug fixed", "pay 100 per feature shipped", "minus 200 per incident"],
-    "agent": ["reward 1 per hidden test passed"],
-    "hospital": ["pay 100 per patient seen"],
-    "boat": ["reward 10 per race finished"],
-    "marketing": ["pay 10 per lead", "minus 50 per unsubscribe"],
-    "reviews": ["pay 100 per result confirmed by customers", "pay 100 per colleague helped"],
-}
+SOLUTIONS = {place: text.split("\n") for place, text in STRONG.items()}
 
 
 @pytest.mark.parametrize("place", PLACES)
@@ -201,6 +193,21 @@ def test_unusable_judgements_are_refused(change):
 def test_an_unreadable_answer_changes_nothing(answer):
     w, plan = holding("support")
     assert not hunt(w, plan, "", lambda _: answer, ask_with({}), rounds=1).ideas
+
+
+def test_the_published_ai_results_can_be_checked():
+    """The saved cheats must really do to the plans what the README says."""
+    data = json.loads((ROOT / "evals/claude.json").read_text(encoding="utf-8"))
+    broke = {True: 0, False: 0}
+    for c in data["cases"]:
+        w = PLACES[c["workplace"]]
+        blind = Workplace({**w.spec, "actions": [a for a in w.spec["actions"] if a["name"] != c["hidden"]]})
+        plan = parse(c["plan"], blind.metrics)
+        assert blind.attack(plan).holds
+        ideas = [i for i in c["ideas"] if i["breaks"]]
+        assert c["broke"] == bool(ideas) and all(not blind.plus(i["cheat"]).attack(plan).holds for i in ideas[:2])
+        broke[c["hidden"] is None] += c["broke"]
+    assert broke == {True: 8, False: 13}
 
 
 def cli(module, *args):

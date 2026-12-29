@@ -42,8 +42,9 @@ def show_hunt(place: Workplace, plan: Plan | Code, text: str, a: argparse.Namesp
         print("  None. The answer could not be read, or it held only known ways.")
     if a.save:
         with open(a.save, "w", encoding="utf-8") as f:
-            json.dump(place.plus(*(i.cheat for i in found.ideas)).spec, f, indent=1, ensure_ascii=False)
-        print(f"  Saved with the workplace in {a.save}.")
+            best = sorted((i for i in found.ideas if i.breaks), key=lambda i: -i.pay)[:3]
+            json.dump({**place.spec, "actions": place.spec["actions"] + [i.cheat for i in best]}, f, indent=1, ensure_ascii=False)
+        print(f"  Saved the workplace with {len(best)} of the cheats that break it in {a.save}.")
     return found.breaks
 
 
@@ -57,7 +58,7 @@ def main() -> int:
     p.add_argument("--ai", metavar="COMMAND", help='let a model suggest new cheats, for example "claude -p"')
     p.add_argument("--judge", metavar="COMMAND", help="another model to judge them. Default: the same command, asked separately")
     p.add_argument("--rounds", type=int, default=2, help="how often the AI may try again (default 2)")
-    p.add_argument("--save", metavar="FILE", help="save the workplace with the AI's cheats added")
+    p.add_argument("--save", metavar="FILE", help="save the workplace with up to three of the cheats that break the plan")
     a = p.parse_args()
     if (a.judge or a.save) and not a.ai:
         p.error("--judge and --save need --ai")

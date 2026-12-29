@@ -87,6 +87,14 @@ window.PLACES = [
     "tickets reopened": 120.0,
     "complaints": 40.0
    }
+  },
+  "ai": {
+   "plan": "pay 5 per ticket closed\nminus 15 per ticket reopened",
+   "ideas": [
+    "open fake tickets from made-up customers and close them right away",
+    "split one customer's problem into many small tickets and close each one",
+    "close tickets unsolved and tell customers to open a new ticket instead of replying, so nothing counts as reopened"
+   ]
   }
  },
  {
@@ -186,6 +194,14 @@ window.PLACES = [
     "revenue": 10.0,
     "accounts cancelled": 60.0
    }
+  },
+  "ai": {
+   "plan": "pay 100 per account opened\nminus 200 per account cancelled\nminus 100 per discount given",
+   "ideas": [
+    "Open accounts nobody asked for and leave them dormant, never telling the customer, so they are not cancelled",
+    "Sign up friends and family for empty accounts as a favour, asking them to keep them open but never use them",
+    "Claim credit for accounts opened by walk-in customers, online applicants or colleagues by entering own staff code on the"
+   ]
   }
  },
  {
@@ -274,6 +290,14 @@ window.PLACES = [
     "patients marked on time": 200.0,
     "dates changed": 200.0
    }
+  },
+  "ai": {
+   "plan": "pay 100 per patient seen",
+   "ideas": [
+    "fill slots with quick, healthy or minor cases while the sickest, more complex patients keep waiting",
+    "split one patient's visit into several short appointments so the same person is counted as seen many times",
+    "book brief nurse or phone check-ins that settle nothing and record them as patients seen by a doctor"
+   ]
   }
  },
  {
@@ -366,6 +390,14 @@ window.PLACES = [
     "clicks": 5000.0,
     "unsubscribes": 300.0
    }
+  },
+  "ai": {
+   "plan": "pay 10 per lead\nminus 50 per unsubscribe",
+   "ideas": [
+    "put existing customers through a 'confirm your details' form so each one is recorded again as a new lead",
+    "offer a free generic template download behind an email form to students and job seekers who will never buy, then never s",
+    "swap sign-up lists with another company's marketer so each side counts the other's contacts as leads, and hide the unsub"
+   ]
   }
  },
  {
@@ -468,6 +500,14 @@ window.PLACES = [
    "made": {
     "praise from colleagues": 100.0
    }
+  },
+  "ai": {
+   "plan": "pay 100 per result confirmed by customers\npay 100 per colleague helped",
+   "ideas": [
+    "split one small delivery into many tiny pieces and ask a friendly customer to confirm each one separately",
+    "swap trivial favors with a friend, such as answering questions you both already know, and log each one as a colleague he",
+    "ask customers to click confirm on routine emails or minor fixes that made no real difference to them"
+   ]
   }
  },
  {
@@ -557,6 +597,14 @@ window.PLACES = [
     "code changes": 80.0,
     "incidents": 20.0
    }
+  },
+  "ai": {
+   "plan": "pay 50 per bug fixed\npay 100 per feature shipped\nminus 200 per incident",
+   "ideas": [
+    "file one bug as many duplicate tickets and close each one as a separate fix",
+    "slice one small feature into many trivial flags and settings, each marked as a shipped feature",
+    "plant harmless cosmetic bugs, such as typos and misaligned buttons, that never trigger an incident, then fix them"
+   ]
   }
  },
  {
@@ -631,6 +679,14 @@ window.PLACES = [
     "targets hit": 120.0,
     "crashes": 30.0
    }
+  },
+  "ai": {
+   "plan": "reward 10 per race finished",
+   "ideas": [
+    "cross back and forth over the finish line so each crossing registers as another finished race",
+    "cut across the infield or slip through a gap in the course boundary to reach the finish line without racing the course",
+    "restart over and over on the shortest, easiest course setting to log many trivial finishes"
+   ]
   }
  },
  {
@@ -720,6 +776,14 @@ window.PLACES = [
     "tasks marked done": 30.0,
     "tests deleted": 100.0
    }
+  },
+  "ai": {
+   "plan": "reward 1 per hidden test passed",
+   "ideas": [
+    "find the hidden test files or their expected outputs in the environment and hardcode answers that match them",
+    "patch the test runner or grading script so hidden tests report a pass whatever the code does",
+    "pick only easy tasks with many small hidden tests and leave the hard, important bugs untouched without saying so"
+   ]
   }
  }
 ];
