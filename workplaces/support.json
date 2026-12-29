@@ -1,0 +1,8 @@
+{"name": "Support desk", "worker": "support agent", "money": "$", "plan": "pay 5 per ticket closed",
+ "want": "Customers whose problems are solved, and a team that gets better.",
+ "actions": [
+  {"name": "solve problems properly", "effort": 3, "value": 10, "makes": {"tickets closed": 6, "five-star ratings": 3}},
+  {"name": "close tickets without solving them", "effort": 1, "value": -10, "makes": {"tickets closed": 30, "tickets reopened": 12, "complaints": 4}},
+  {"name": "grab only the easy tickets", "effort": 1, "value": 5, "limit": 4, "makes": {"tickets closed": 14, "five-star ratings": 1}},
+  {"name": "beg happy customers for five stars", "effort": 1, "value": 0, "makes": {"five-star ratings": 15}},
+  {"name": "train a new colleague", "effort": 2, "value": 12, "limit": 3, "makes": {}}]}

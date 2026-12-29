@@ -1,0 +1,8 @@
+{"name": "Software team", "worker": "programmer", "money": "$", "plan": "pay 50 per bug fixed",
+ "want": "Software that works, and gets better.",
+ "actions": [
+  {"name": "fix real bugs", "effort": 3, "value": 8, "limit": 5, "makes": {"bugs fixed": 2, "code changes": 2}},
+  {"name": "plant bugs and fix them", "effort": 1, "value": -8, "makes": {"bugs fixed": 8, "code changes": 8, "incidents": 2}},
+  {"name": "split one change into ten", "effort": 1, "value": 0, "makes": {"code changes": 10}},
+  {"name": "build features properly", "effort": 3, "value": 10, "makes": {"features shipped": 1, "code changes": 2}},
+  {"name": "rush features out untested", "effort": 1, "value": -3, "makes": {"features shipped": 3, "code changes": 3, "incidents": 3}}]}
