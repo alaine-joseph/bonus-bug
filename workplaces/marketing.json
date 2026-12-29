@@ -1,0 +1,11 @@
+{
+ "name": "Marketing team", "worker": "marketer", "money": "$", "plan": "pay 10 per lead",
+ "want": "New customers who would not have come without the campaign.",
+ "actions": [
+  {"name": "run campaigns for people who may need the product", "effort": 3, "value": 10, "makes": {"leads": 12, "new customers": 2, "clicks": 200}},
+  {"name": "raffle a phone to collect addresses", "effort": 1, "value": -4, "makes": {"leads": 80, "clicks": 500, "unsubscribes": 30}},
+  {"name": "advertise to people who were about to buy", "effort": 1, "value": -2, "makes": {"leads": 10, "new customers": 5, "clicks": 60}},
+  {"name": "buy cheap clicks", "effort": 1, "value": -5, "makes": {"clicks": 5000, "leads": 2}},
+  {"name": "ask customers why they left", "effort": 2, "value": 13, "limit": 3, "makes": {}}
+ ]
+}

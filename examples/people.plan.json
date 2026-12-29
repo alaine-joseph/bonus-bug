@@ -1,0 +1,10 @@
+[
+ {"name": "support bonus", "workplace": "support", "plan": ["pay 5 per ticket closed", "minus 15 per ticket reopened"],
+  "expect": {"holds": true, "never": ["close tickets without solving them"], "relies only on": ["tickets closed"], "holds when numbers are wrong": 0.7}},
+ {"name": "sales commission", "workplace": "sales", "plan": ["pay 100 per account opened", "minus 200 per account cancelled", "minus 100 per discount given"],
+  "expect": {"holds": true, "never makes": ["accounts cancelled"], "pays the good worker": 1000}},
+ {"name": "marketing target", "workplace": "marketing", "plan": ["pay 10 per lead", "minus 50 per unsubscribe"],
+  "expect": {"holds": true, "never": ["buy cheap clicks", "raffle a phone to collect addresses"]}},
+ {"name": "performance review", "workplace": "reviews", "plan": ["pay 100 per result confirmed by customers", "pay 100 per colleague helped"],
+  "expect": {"holds": true, "never": ["trade praise with friends", "take credit for other people's work"], "useful after a year": 0.7}}
+]

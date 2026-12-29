@@ -4,7 +4,7 @@
 
 Pay support staff per ticket closed and tickets get closed, solved or not. Pay a bank branch per account opened and accounts get opened, wanted or not. Bonus Bug puts a simulated employee in front of your plan, tries every way they could spend ten days, and shows you what the best-paid one would do. Then you patch the plan and launch it again.
 
-**[Write a plan it can't cheat](https://alaine-joseph.github.io/bonus-bug/)**: a support desk, a bank branch, a hospital waiting list, a software team, an AI boat race and an AI coding agent. Three of them are based on [real cases](CASE-STUDIES.md).
+**[Write a plan it can't cheat](https://alaine-joseph.github.io/bonus-bug/)**: a support desk, a bank branch, a hospital waiting list, a marketing team, performance reviews, a software team, an AI boat race and an AI coding agent. Three of them are based on [real cases](CASE-STUDIES.md).
 
 ```
 pay 5 per ticket closed
@@ -17,6 +17,53 @@ THE ONE YOU WANTED EARNS $210:
    7 days  solve problems properly
    3 days  train a new colleague
 ```
+
+## Cheats nobody listed
+
+Trying every combination only finds cheats that are in the list. Two things look further.
+
+**What the plan relies on.** Bonus Bug adds a cheat without a name: a day that makes up one number and is worth nothing. Then it finds the smallest amount that breaks the plan.
+
+```
+python -m bonusbug support "pay 5 per ticket closed" "minus 15 per ticket reopened" --stress
+
+WHAT THIS PLAN RELIES ON:
+  Nobody can make up 6.1 tickets closed a day. If they could make up 42, you would have to catch 78% of them.
+  No more than 40% of tickets reopened stay unreported.
+  Its most fragile number: for "train a new colleague", value is 12. The plan breaks at 16.2.
+```
+
+You don't need to know the trick to know what to guard.
+
+**An AI that looks for the trick.** `--ai "claude -p"`, or any other command that reads a prompt, suggests new ways to cheat. A second, separate call judges whether each one is possible and what it would produce. The judge never sees the plan, so it can't be talked into a result. Then every combination is tried again.
+
+## A whole team
+
+`--team` simulates a year in which people hear what others earn and copy what pays. Some never cheat, and the others each have their price. In `share 10000 by praise from colleagues`, one pot is divided:
+
+| Month | Cheating | What you get | Average pay |
+|---|---|---|---|
+| 0 | 0% | 100% | $1,000 |
+| 6 | 51% | 35% | $1,000 |
+| 12 | 70% | 11% | $1,000 |
+
+Most of them cheat in the end, and nobody earns more.
+
+## Tests for incentives
+
+Write down what must never pay, and run it like any other test:
+
+```json
+{"name": "support bonus", "workplace": "support",
+ "plan": ["pay 5 per ticket closed", "minus 15 per ticket reopened"],
+ "expect": {"holds": true, "never": ["close tickets without solving them"], "relies only on": ["tickets closed"]}}
+```
+
+```bash
+python -m bonusbug.check examples
+```
+
+It exits with 1 if a test fails, so it works in CI. A reward function for training an AI can be tested too: `"reward": "rewards.py:hidden_tests"`. [examples/](examples) has a support bonus, a sales commission, a marketing target, a performance review and two AI rewards.
 
 ## The part about AI
 
@@ -40,21 +87,26 @@ No dependencies. It exits with 1 if the plan can be cheated. To test your own wo
 
 ## What it found
 
-In these six workplaces (`python survey.py`):
+In these eight workplaces (`python survey.py`):
 
 | Plans | How many hold |
 |---|---|
-| Pay for one number | 4 of 24 |
-| Pay for one number, with one penalty | 33 of 219 |
+| Pay for one number | 5 of 34 |
+| Pay for one number, with one penalty | 43 of 345 |
 
 A plan holds if the best-paid worker still delivers at least 70% of the value that was possible.
+
+**Can it warn about a cheat it wasn't told about?** I hid one cheat at a time (`python -m evals.unseen`). 128 plans held while it was hidden, and 41 of them broke when it came back. In all 41, the stress test had named a number that the cheat makes up. But it also named one for the other 87. These simple plans pay for one number, and nearly every plan falls if the number it pays for can be made up. So the stress test tells you **what to guard**. It doesn't tell you whether someone will find a way.
 
 ## Where it fails
 
 - **I invented the workplaces and their numbers.** The results show how plans break. They are not measurements of real companies.
-- **It only knows the cheats someone listed.** It finds every combination of them and nothing outside them. A plan that holds here isn't proven safe.
-- It assumes one worker who cares about pay first and effort second. Most people are better than that.
-- To answer the first point in part, it re-tests a plan that holds with every number wrong by up to 30%. The example plan above still held in 82% of 60 tries.
+- **I haven't run the AI part with a real model yet.** The tests use a stand-in that gives fixed answers. `python -m evals.unseen --ai "COMMAND"` measures how many hidden cheats your model finds.
+- **An AI's numbers are guesses**, the judge's too. Check them before you trust a result.
+- **Without the AI, it can't name a cheat that isn't in the list.** A plan that holds here isn't proven safe.
+- **The team is a sketch.** I chose how many people never cheat (30%) and how fast tricks spread. Look at the direction, not the month.
+- Outside the team simulation, it assumes one worker who cares about pay first and effort second. Most people are better than that.
+- To answer the first point in part, it re-tests a plan that holds with every number wrong by up to 30%. The support plan above still held in 82% of 60 tries (95% interval: 70% to 89%).
 
 ## Has this been done before?
 

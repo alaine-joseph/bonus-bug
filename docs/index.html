@@ -37,6 +37,9 @@ label{font-weight:650;display:block;margin:0 0 6px}
 .bad{color:var(--bad)}.good{color:var(--good)}
 .fix{display:block;width:100%;text-align:left;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;background:none;color:var(--ink);border:1.5px solid var(--ink);margin:0 0 8px}
 blockquote{margin:0 0 1em;font-size:1.25rem;line-height:1.45;max-width:34em;letter-spacing:-.01em}
+.months{display:flex;align-items:end;gap:3px;height:110px;margin:0 0 6px}.months i{flex:1;background:var(--ink);border-radius:2px 2px 0 0;min-height:2px}.months i.low{background:var(--bad)}
+.scale{display:flex;justify-content:space-between;margin:0 0 1em}
+#more:empty{display:none}#more{margin-top:28px}
 small{font-size:15px;color:var(--soft)}
 section.why{border-top:3px solid var(--ink);margin-top:64px;padding-top:36px}
 footer{margin-top:40px;font-size:15px}
@@ -62,11 +65,12 @@ footer{margin-top:40px;font-size:15px}
 <div id="hints" role="status"></div>
 <h3>What you can measure</h3>
 <ul class="chips" id="metrics"></ul>
-<p><small>You can write <code>pay 5 per …</code>, <code>minus 10 per …</code>, <code>pay 500 if … &gt; 20</code>, <code>up to 200</code> and <code>no bonus if … &gt; 10% of …</code></small></p>
+<p><small>You can write <code>pay 5 per …</code>, <code>minus 10 per …</code>, <code>pay 500 if … &gt; 20</code>, <code>up to 200</code>, <code>share 1000 by …</code> and <code>no bonus if … &gt; 10% of …</code></small></p>
 </div>
 <div>
 <div id="verdict" role="status"></div>
 <div class="slips" id="slips"></div>
+<div id="more" role="status"></div>
 </div>
 </div>
 
@@ -95,14 +99,26 @@ function result(r){const v=$('verdict'),w=PLACES[n].spec.worker;v.replaceChildre
  if(!r.pay){v.append(el('p','verdict bad','This plan pays nobody.'),el('p','','So it changes nothing.'));return}
  const pct=Math.round(r.share*100);
  v.append(el('p','verdict '+(r.holds?'good':'bad'),r.holds?`It holds. You get ${pct}% of what was possible.`:r.value<0?'You are paying for damage.':r.value===0?'You are paying for nothing useful.':`You get only ${pct}% of what was possible.`));
- v.append(el('p','',r.holds?`I also changed every number in this workplace by up to 30%, 60 times. The plan still held in ${Math.round(r.robust*100)}% of them.`:r.value<0?`You would be better off if this ${w} did nothing.`:'The plan needs at least 70% to hold.'));
+ v.append(el('p','',r.holds?`I also changed every number in this workplace by up to 30%, 60 times. The plan still held in ${Math.round(r.robust*100)}% of them. If I tried forever, it would probably be between ${Math.round(r.between[0]*100)}% and ${Math.round(r.between[1]*100)}%.`:r.value<0?`You would be better off if this ${w} did nothing.`:'The plan needs at least 70% to hold.'));
  $('slips').append(slip(`The best-paid ${w}`,r.pay,r.spent),slip(`The ${w} you wanted`,r.honest_pay,r.honest_spent))}
+function moreButton(r){const m=$('more');m.replaceChildren();if(!r||r.error||!r.pay)return;
+ const b=el('button','quiet',r.holds?'What could still break it?':'Give it to a whole team');b.onclick=async()=>{const s=await ask('stress',m);more(s,r)};m.append(b)}
+function more(s,r){const m=$('more'),w=PLACES[n].spec.worker;m.replaceChildren();if(s.error){m.append(el('p','bad',s.error));return}
+ if(s.fakes){m.append(el('h2','','What this plan relies on'));const u=el('ul','');
+  for(const f of s.fakes)u.append(el('li','',`Nobody can make up ${+f.per_day.toFixed(1)} ${f.metric} a day. If a trick made ${f.good_day*3} a day, you would have to catch ${Math.round(f.catch*100)}% of the people using it.`));
+  for(const h of s.hidden)u.append(el('li','',`No more than ${Math.round(h.part*100)}% of the ${h.metric} stay unreported.`));
+  if(s.tipping)u.append(el('li','',`My guess for “${s.tipping.action}”: ${s.tipping.what} is ${s.tipping.was} a day. At ${+s.tipping.breaks_at.toPrecision(3)}, the plan breaks.`));
+  m.append(u,el('p','','I don’t know how someone could make those numbers up or hide them. You might.'))}
+ const last=s.team.at(-1),cheats=Math.round(last.cheating*s.size);
+ m.append(el('h2','',`A year in a team of ${s.size}`),el('p','',`Everyone starts out doing the job well. Then they hear what others earn. After a year, ${cheats?`about ${cheats} of ${s.size} cheat`:'nobody cheats'}, and you get ${Math.round(last.value*100)}% of what was possible.`+(Math.abs(last.pay-s.team[0].pay)<1&&cheats?' Nobody earns more than before, because they all share one pot.':'')));
+ const g=el('div','months');g.setAttribute('aria-hidden','true');for(const x of s.team){const i=el('i',x.value<.7?'low':'');i.style.height=Math.max(0,x.value*100)+'%';g.append(i)}
+ const c=el('div','scale');c.append(el('small','','Start'),el('small','','What you get each month'),el('small','','Month 12'));m.append(g,c)}
 function open_(i){if(busy)return;drafts[n]=$('plan').value||drafts[n];n=i;const p=PLACES[n];
  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
  $('name').textContent=p.spec.name;$('want').textContent='What you want: '+p.spec.want[0].toLowerCase()+p.spec.want.slice(1);$('plan').value=drafts[n];$('hints').replaceChildren();
  $('metrics').replaceChildren(...p.metrics.map(m=>{const l=el('li'),b=el('button','',m);b.setAttribute('aria-label','Add a rule about '+m);b.onclick=()=>{const t=$('plan');t.value=t.value.trimEnd()+'\npay 1 per '+m.replace(/\b(\w+(?:sh|ch|ss|x))es\b|\b(\w*[^\Ws])s\b/g,(_,a,b)=>a||b);t.focus()};l.append(b);return l}));
  const R=p.spec.real,box=$('real');box.hidden=!R;if(R){const a=el('a','',R.source);a.href=R.url;const f=el('p');f.append(a);box.replaceChildren(el('h2','','This happened: '+R.title),el('p','',R.text),el('blockquote','','“'+R.quote+'”'),f)}
- result(results[n])}
+ result(results[n]);moreButton(results[n])}
 PLACES.forEach((p,i)=>{const b=el('button','',p.spec.name);b.onclick=()=>open_(i);$('tabs').append(b)});
 $('plan').value=drafts[0];open_(0);
 
@@ -110,16 +126,16 @@ const PY='https://cdn.jsdelivr.net/npm/pyodide@314.0.8/';let engine;
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error('Could not load '+u);return r.text()};
 async function boot(){
  if(!window.loadPyodide)await new Promise((ok,no)=>{const s=el('script');s.src=PY+'pyodide.js';s.onload=ok;s.onerror=()=>no(Error('Could not load Python'));document.head.append(s)});
- const files=['__init__.py','plan.py','attack.py','web.py'],[py,...src]=await Promise.all([loadPyodide({indexURL:PY}),...files.map(f=>get('bonusbug/'+f))]);
+ const files=['__init__.py','plan.py','attack.py','stress.py','team.py','web.py'],[py,...src]=await Promise.all([loadPyodide({indexURL:PY}),...files.map(f=>get('bonusbug/'+f))]);
  py.FS.mkdirTree('/app/bonusbug');files.forEach((f,i)=>py.FS.writeFile('/app/bonusbug/'+f,src[i]));py.runPython('import sys; sys.path.insert(0,"/app")');return py.pyimport('bonusbug.web')}
 const start=()=>engine??=boot().catch(e=>{engine=null;throw e});
 start().catch(()=>{});
 async function ask(what,box){if(busy)return;busy=true;for(const b of document.querySelectorAll('button'))b.disabled=true;
- const wait=el('p','',what==='hint'?'Trying every line I can think of…':'Reading your plan very carefully…');box.replaceChildren(wait);if(box===$('verdict'))$('slips').replaceChildren();
+ const wait=el('p','',{hint:'Trying every line I can think of…',run:'Reading your plan very carefully…',stress:'Looking for weak spots. This can take ten seconds…'}[what]);box.replaceChildren(wait);if(box===$('verdict')){$('slips').replaceChildren();$('more').replaceChildren()}
  try{const e=await start();await new Promise(r=>setTimeout(r,30));return JSON.parse(e[what](JSON.stringify(PLACES[n].spec),$('plan').value))}
  catch(e){return{error:e.message+'. Check your connection and try again.'}}
  finally{busy=false;for(const b of document.querySelectorAll('button'))b.disabled=false}}
-$('run').onclick=async()=>{const r=await ask('run',$('verdict'));$('hints').replaceChildren();result(results[n]=r);if(innerWidth<821)$('verdict').scrollIntoView({block:'start'})};
+$('run').onclick=async()=>{const r=await ask('run',$('verdict'));$('hints').replaceChildren();result(results[n]=r);moreButton(r);if(innerWidth<821)$('verdict').scrollIntoView({block:'start'})};
 $('hint').onclick=async()=>{const r=await ask('hint',$('hints')),h=$('hints');h.replaceChildren();
  if(r.error||!r.length){h.append(el('p','',r.error||'No single line improves this plan much. Try changing what you pay for.'));return}
  h.append(el('p','','Adding one of these would help. Choose one to add it:'));

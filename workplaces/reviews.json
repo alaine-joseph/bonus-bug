@@ -1,0 +1,12 @@
+{
+ "name": "Performance reviews", "worker": "employee", "money": "$", "plan": "share 10000 by praise from colleagues",
+ "want": "Good work, and people who help each other.", "team": 10,
+ "actions": [
+  {"name": "do the work that matters", "effort": 3, "value": 10, "makes": {"goals met": 1, "praise from colleagues": 1, "results confirmed by customers": 1}},
+  {"name": "set easy goals and meet them", "effort": 1, "value": -1, "makes": {"goals met": 4}},
+  {"name": "trade praise with friends", "effort": 1, "value": -3, "makes": {"praise from colleagues": 10}},
+  {"name": "take credit for other people's work", "effort": 1, "value": -10, "makes": {"goals met": 2, "praise from colleagues": 2, "complaints": 2}},
+  {"name": "help a colleague who is stuck", "effort": 2, "value": 13, "limit": 4, "makes": {"praise from colleagues": 1, "colleagues helped": 1}},
+  {"name": "present small things as big wins", "effort": 1, "value": -2, "makes": {"goals met": 1, "presentations": 4}}
+ ]
+}
