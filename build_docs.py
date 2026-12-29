@@ -12,10 +12,12 @@ ORDER = ["support", "sales", "hospital", "marketing", "reviews", "engineering", 
 
 
 def data() -> str:
-    out = []
+    out, cases = [], json.loads((ROOT / "evals/claude.json").read_text(encoding="utf-8"))["cases"]
+    found = {c["workplace"]: c for c in cases if not c["hidden"]}  # what an AI did to the strongest plans
     for name in ORDER:
         w = Workplace.load(ROOT / "workplaces" / f"{name}.json")
-        out.append({"spec": w.spec, "metrics": w.metrics, "first": describe(w, w.spec["plan"])})
+        out.append({"spec": w.spec, "metrics": w.metrics, "first": describe(w, w.spec["plan"]),
+                    "ai": {"plan": found[name]["plan"], "ideas": [i["cheat"]["name"] for i in found[name]["ideas"] if i["breaks"]][:3]}})
     return "window.PLACES = " + json.dumps(out, indent=1) + ";\n"
 
 

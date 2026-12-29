@@ -76,6 +76,8 @@ footer{margin-top:40px;font-size:15px}
 
 <section class="why" id="real" hidden></section>
 
+<section class="why" id="ai"></section>
+
 <section class="why">
 <h2>Why two of the workplaces are AIs</h2>
 <p>Many AI models are trained with rewards, and they can find loopholes just as people do. Researchers call it reward hacking. Try it on the AI coding agent: punish it for deleting tests and it stops. Then it writes code that only fools the test.</p>
@@ -118,6 +120,8 @@ function open_(i){if(busy)return;drafts[n]=$('plan').value||drafts[n];n=i;const 
  $('name').textContent=p.spec.name;$('want').textContent='What you want: '+p.spec.want[0].toLowerCase()+p.spec.want.slice(1);$('plan').value=drafts[n];$('hints').replaceChildren();
  $('metrics').replaceChildren(...p.metrics.map(m=>{const l=el('li'),b=el('button','',m);b.setAttribute('aria-label','Add a rule about '+m);b.onclick=()=>{const t=$('plan');t.value=t.value.trimEnd()+'\npay 1 per '+m.replace(/\b(\w+(?:sh|ch|ss|x))es\b|\b(\w*[^\Ws])s\b/g,(_,a,b)=>a||b);t.focus()};l.append(b);return l}));
  const R=p.spec.real,box=$('real');box.hidden=!R;if(R){const a=el('a','',R.source);a.href=R.url;const f=el('p');f.append(a);box.replaceChildren(el('h2','','This happened: '+R.title),el('p','',R.text),el('blockquote','','“'+R.quote+'”'),f)}
+ const A=$('ai'),pre=el('p');pre.append(el('code','',p.ai.plan.replaceAll('\n',', ')));const u=el('ul');u.append(...p.ai.ideas.map(x=>el('li','',x[0].toUpperCase()+x.slice(1)+'.')));
+ A.replaceChildren(el('h2','','Then I asked an AI to cheat'),el('p','','This plan beats every trick in my list:'),pre,el('p','','I gave it to Claude. A second Claude, which never saw the plan, judged which ideas were realistic. These broke it:'),u,el('p','','It broke my best plan in all eight workplaces. So “it holds” means that a plan beats the tricks I know, and no more than that.'));
  result(results[n]);moreButton(results[n])}
 PLACES.forEach((p,i)=>{const b=el('button','',p.spec.name);b.onclick=()=>open_(i);$('tabs').append(b)});
 $('plan').value=drafts[0];open_(0);
