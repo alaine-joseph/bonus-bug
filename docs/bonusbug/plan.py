@@ -51,7 +51,7 @@ class Plan:
 
 def one(name: str) -> str:
     """'tickets closed' -> 'ticket closed', to read well after 'per'."""
-    return " ".join(w[:-1] if w.endswith("s") and not w.endswith("ss") else w for w in name.split())
+    return re.sub(r"\b(\w+(?:sh|ch|ss|x))es\b|\b(\w*[^\Ws])s\b", lambda m: m[1] or m[2], name)
 
 
 def _singular(name: str) -> str:

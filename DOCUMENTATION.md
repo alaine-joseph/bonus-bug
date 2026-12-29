@@ -47,7 +47,7 @@ The most useful step is filling in the list: ask the people who do the job how t
 | `bonusbug/attack.py` | `Workplace` with `attack`, `patches` and `robustness`, and `Result` |
 | `bonusbug/web.py` | Entry points for the browser page |
 | `bonusbug/__main__.py` | Command line |
-| `workplaces/*.json` | The four workplaces |
+| `workplaces/*.json` | The six workplaces. `real` holds the source of a real case |
 | `survey.py` | Counts how many simple plans hold |
 | `build_docs.py` | Copies the engine and data into `docs/`. A test fails if the copy is out of date |
 
