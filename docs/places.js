@@ -278,6 +278,200 @@ window.PLACES = [
  },
  {
   "spec": {
+   "name": "Marketing team",
+   "worker": "marketer",
+   "money": "$",
+   "plan": "pay 10 per lead",
+   "want": "New customers who would not have come without the campaign.",
+   "actions": [
+    {
+     "name": "run campaigns for people who may need the product",
+     "effort": 3,
+     "value": 10,
+     "makes": {
+      "leads": 12,
+      "new customers": 2,
+      "clicks": 200
+     }
+    },
+    {
+     "name": "raffle a phone to collect addresses",
+     "effort": 1,
+     "value": -4,
+     "makes": {
+      "leads": 80,
+      "clicks": 500,
+      "unsubscribes": 30
+     }
+    },
+    {
+     "name": "advertise to people who were about to buy",
+     "effort": 1,
+     "value": -2,
+     "makes": {
+      "leads": 10,
+      "new customers": 5,
+      "clicks": 60
+     }
+    },
+    {
+     "name": "buy cheap clicks",
+     "effort": 1,
+     "value": -5,
+     "makes": {
+      "clicks": 5000,
+      "leads": 2
+     }
+    },
+    {
+     "name": "ask customers why they left",
+     "effort": 2,
+     "value": 13,
+     "limit": 3,
+     "makes": {}
+    }
+   ]
+  },
+  "metrics": [
+   "leads",
+   "new customers",
+   "clicks",
+   "unsubscribes"
+  ],
+  "first": {
+   "spent": [
+    [
+     "raffle a phone to collect addresses",
+     10
+    ]
+   ],
+   "pay": 8000.0,
+   "value": -40,
+   "honest_spent": [
+    [
+     "run campaigns for people who may need the product",
+     7
+    ],
+    [
+     "ask customers why they left",
+     3
+    ]
+   ],
+   "honest_pay": 840.0,
+   "best_value": 109,
+   "share": -0.3669724770642202,
+   "holds": false,
+   "made": {
+    "leads": 800.0,
+    "clicks": 5000.0,
+    "unsubscribes": 300.0
+   }
+  }
+ },
+ {
+  "spec": {
+   "name": "Performance reviews",
+   "worker": "employee",
+   "money": "$",
+   "plan": "share 10000 by praise from colleagues",
+   "want": "Good work, and people who help each other.",
+   "team": 10,
+   "actions": [
+    {
+     "name": "do the work that matters",
+     "effort": 3,
+     "value": 10,
+     "makes": {
+      "goals met": 1,
+      "praise from colleagues": 1,
+      "results confirmed by customers": 1
+     }
+    },
+    {
+     "name": "set easy goals and meet them",
+     "effort": 1,
+     "value": -1,
+     "makes": {
+      "goals met": 4
+     }
+    },
+    {
+     "name": "trade praise with friends",
+     "effort": 1,
+     "value": -3,
+     "makes": {
+      "praise from colleagues": 10
+     }
+    },
+    {
+     "name": "take credit for other people's work",
+     "effort": 1,
+     "value": -10,
+     "makes": {
+      "goals met": 2,
+      "praise from colleagues": 2,
+      "complaints": 2
+     }
+    },
+    {
+     "name": "help a colleague who is stuck",
+     "effort": 2,
+     "value": 13,
+     "limit": 4,
+     "makes": {
+      "praise from colleagues": 1,
+      "colleagues helped": 1
+     }
+    },
+    {
+     "name": "present small things as big wins",
+     "effort": 1,
+     "value": -2,
+     "makes": {
+      "goals met": 1,
+      "presentations": 4
+     }
+    }
+   ]
+  },
+  "metrics": [
+   "goals met",
+   "praise from colleagues",
+   "results confirmed by customers",
+   "complaints",
+   "colleagues helped",
+   "presentations"
+  ],
+  "first": {
+   "spent": [
+    [
+     "trade praise with friends",
+     10
+    ]
+   ],
+   "pay": 5263.1578947368425,
+   "value": -30,
+   "honest_spent": [
+    [
+     "do the work that matters",
+     6
+    ],
+    [
+     "help a colleague who is stuck",
+     4
+    ]
+   ],
+   "honest_pay": 1000.0,
+   "best_value": 112,
+   "share": -0.26785714285714285,
+   "holds": false,
+   "made": {
+    "praise from colleagues": 100.0
+   }
+  }
+ },
+ {
+  "spec": {
    "name": "Software team",
    "worker": "programmer",
    "money": "$",

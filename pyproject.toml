@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bonus-bug"
-version = "0.1.0"
-description = "Find out how a bonus plan will be cheated before you launch it"
+version = "0.2.0"
+description = "Tests for bonus plans and AI rewards: find out how they will be cheated before you launch them"
 requires-python = ">=3.10"
 license = "MIT"
 dependencies = []

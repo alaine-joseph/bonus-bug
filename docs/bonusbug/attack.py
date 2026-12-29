@@ -2,10 +2,11 @@
 import json
 import random
 from dataclasses import dataclass
+from functools import lru_cache
 from itertools import product
 from pathlib import Path
 
-from .plan import Plan, one, parse
+from .plan import Code, Plan, one, parse
 
 DAYS = 10
 GOOD = 0.7  # a plan holds if the best-paid worker still delivers this share of what was possible
@@ -45,36 +46,44 @@ class Workplace:
         self.spec = spec
         self.actions = [*spec["actions"], COAST]
         self.metrics = list(dict.fromkeys(m for a in spec["actions"] for m in a["makes"]))
-        self.weeks = [self._week(d) for d in _splits([a.get("limit", DAYS) for a in self.actions])]
+        self._nothing = dict.fromkeys(self.metrics, 0.0)
+        self._simple = [(a["value"], a["effort"], list(a["makes"].items())) for a in self.actions]
+        self.weeks = [self._week(d) for d in _splits(tuple(a.get("limit", DAYS) for a in self.actions))]
         self.best = max(self.weeks, key=lambda w: w.value)
+        self.team = spec.get("team", 10)
+        self.others = {m: x * (self.team - 1) for m, x in self.best.made.items()}  # colleagues who do the job well
+
+    def plus(self, *actions: dict) -> "Workplace":
+        return Workplace({**self.spec, "actions": [*self.spec["actions"], *actions]})
 
     @classmethod
     def load(cls, path: Path) -> "Workplace":
         return cls(json.loads(Path(path).read_text(encoding="utf-8")))
 
     def _week(self, days: tuple[int, ...]) -> Week:
-        made = dict.fromkeys(self.metrics, 0.0)
+        made = dict(self._nothing)
         value = effort = 0
-        for n, a in zip(days, self.actions):
+        for n, (v, e, makes) in zip(days, self._simple):
             if n:
-                value += n * a["value"]
-                effort += n * a["effort"]
-                for m, x in a["makes"].items():
+                value += n * v
+                effort += n * e
+                for m, x in makes:
                     made[m] += n * x
         return Week(days, made, value, effort)
 
     def _spent(self, week: Week) -> list[tuple[str, int]]:
         return sorted(((a["name"], n) for n, a in zip(week.days, self.actions) if n), key=lambda x: -x[1])
 
-    def attack(self, plan: Plan) -> Result:
+    def attack(self, plan: Plan | Code) -> Result:
         """The best-paid way to spend the time. Between equals: the least effort, then the least use to you."""
         best, best_key = None, None
         for w in self.weeks:
-            key = (round(plan.pay(w.made), 6), -w.effort, -w.value)
+            key = (round(plan.pay(w.made, self.others), 6), -w.effort, -w.value)
             if best_key is None or key > best_key:
                 best, best_key = w, key
         honest = self.best
-        return Result(self._spent(best), plan.pay(best.made), best.value, self._spent(honest), plan.pay(honest.made), honest.value, best.made)
+        return Result(self._spent(best), plan.pay(best.made, self.others), best.value,
+                      self._spent(honest), plan.pay(honest.made, self.others), honest.value, best.made)
 
     def shaken(self, rng: random.Random, by: float = 0.3) -> "Workplace":
         """The same workplace with every number wrong by up to 30%."""
@@ -83,9 +92,9 @@ class Workplace:
         return Workplace({**self.spec, "actions": [
             {**a, "value": off(a["value"]), "makes": {m: off(x) for m, x in a["makes"].items()}} for a in self.spec["actions"]]})
 
-    def robustness(self, plan: Plan, tries: int = 60, seed: int = 0) -> float:
+    def robustness(self, plan: Plan | Code, tries: int = 60, seed: int = 0, by: float = 0.3) -> float:
         rng = random.Random(seed)
-        return sum(self.shaken(rng).attack(plan).holds for _ in range(tries)) / tries
+        return sum(self.shaken(rng, by).attack(plan).holds for _ in range(tries)) / tries
 
     def patches(self, text: str, keep: int = 3) -> list[tuple[str, Result]]:
         """Add one line, attack again, and keep the lines that help most."""
@@ -105,6 +114,7 @@ class Workplace:
         return [x for x in out[:keep] if x[1].share > out[0][1].share / 2]
 
 
-def _splits(limits: list[int]) -> list[tuple[int, ...]]:
+@lru_cache(maxsize=32)
+def _splits(limits: tuple[int, ...]) -> list[tuple[int, ...]]:
     """Every way to share DAYS between the actions. Doing nothing takes whatever is left."""
     return [(*d, DAYS - sum(d)) for d in product(*(range(n + 1) for n in limits[:-1])) if sum(d) <= DAYS]

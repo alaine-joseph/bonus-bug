@@ -1,5 +1,7 @@
 """The language of bonus plans: one rule per line, close to how people write them."""
+import math
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 NUM = r"[$€£₹]?\s*(\d[\d,]*(?:\.\d+)?)"
@@ -31,22 +33,40 @@ class Rule:
     cap: float | None = None
     test: Test | None = None
     veto: bool = False         # "no bonus if ..."
+    shared: bool = False       # "share 1000 by tickets closed": the team divides one pot
 
 
 @dataclass
 class Plan:
     rules: list[Rule]
 
-    def pay(self, made: dict[str, float]) -> float:
+    def pay(self, made: dict[str, float], others: dict[str, float] | None = None) -> float:
+        """`others` is what the rest of the team made. It only matters for a shared pot."""
         total = 0.0
         for r in self.rules:
             if r.test and not r.test.holds(made):
                 continue
             if r.veto:
                 return 0.0
+            if r.shared:
+                everyone = made[r.per] + (others or {}).get(r.per, 0)
+                total += r.amount * made[r.per] / everyone if everyone else 0
+                continue
             earned = r.amount * (1 if r.per is None else made[r.per])
             total += earned if r.cap is None else min(earned, r.cap)
         return max(total, 0.0)
+
+
+@dataclass
+class Code:
+    """A reward written in Python, such as the one an AI is trained on."""
+    reward: Callable[[dict[str, float]], float]
+
+    def pay(self, made: dict[str, float], others: dict[str, float] | None = None) -> float:
+        x = float(self.reward(dict(made)))
+        if not math.isfinite(x):
+            raise PlanError(f"The reward function returned {x} for {made}.")
+        return x
 
 
 def one(name: str) -> str:
@@ -84,6 +104,9 @@ def parse(text: str, metrics: list[str]) -> Plan:
         test = _test(condition, metrics, raw.strip()) if condition else None
         if re.fullmatch(r"(?:no|zero) (?:bonus|pay|reward)", line) and test:
             rules.append(Rule(test=test, veto=True))
+            continue
+        if m := re.fullmatch(rf"share\s*{NUM}\s+by\s+(.+)", line):
+            rules.append(Rule(float(m[1].replace(",", "")), _metric(m[2], metrics, raw), test=test, shared=True))
             continue
         m = re.fullmatch(rf"(pay|reward|minus|deduct|take)\s*{NUM}(?:\s+(?:per|for each|for every)\s+(.+?))?(?:,?\s+up to\s*{NUM})?", line)
         if not m:
