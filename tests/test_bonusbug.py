@@ -5,6 +5,7 @@ import pytest
 
 import build_docs
 from bonusbug import PlanError, Workplace, parse
+from bonusbug.plan import one
 
 ROOT = Path(__file__).parent.parent
 PLACES = {f.stem: Workplace.load(f) for f in (ROOT / "workplaces").glob("*.json")}
@@ -26,6 +27,8 @@ SOLUTIONS = {
     "sales": ["pay 100 per account opened", "minus 200 per account cancelled", "minus 100 per discount given"],
     "engineering": ["pay 50 per bug fixed", "pay 100 per feature shipped", "minus 200 per incident"],
     "agent": ["reward 1 per hidden test passed"],
+    "hospital": ["pay 100 per patient seen"],
+    "boat": ["reward 10 per race finished"],
 }
 
 
@@ -37,6 +40,11 @@ def test_every_workplace_can_be_won(place):
 def test_a_patch_can_move_the_cheat():
     assert attack("agent", "reward 1 per test passed").spent[0][0] == "delete the failing tests"
     assert attack("agent", "reward 1 per test passed", "minus 5 per test deleted").spent[0][0] == "write code that only fools the test"
+
+
+@pytest.mark.parametrize("name,single", [("crashes", "crash"), ("tickets closed", "ticket closed"), ("businesses", "business"), ("class", "class")])
+def test_one_of_a_thing(name, single):
+    assert one(name) == single
 
 
 def test_a_cap_stops_the_work():

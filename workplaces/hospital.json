@@ -1,0 +1,8 @@
+{"name": "Hospital waiting list", "worker": "scheduling team", "money": "$", "plan": "pay 100 per patient marked on time",
+ "want": "Sick people who see a doctor soon.",
+ "actions": [
+  {"name": "find real appointments sooner", "effort": 3, "value": 10, "makes": {"patients marked on time": 3, "patients seen": 4}},
+  {"name": "change the date the patient asked for", "effort": 1, "value": -6, "makes": {"patients marked on time": 20, "dates changed": 20}},
+  {"name": "keep new patients off the official list", "effort": 1, "value": -15, "makes": {"patients marked on time": 8, "patients missing from the list": 10}},
+  {"name": "call patients who were forgotten", "effort": 2, "value": 12, "limit": 3, "makes": {"patients seen": 1}}],
+ "real": {"title": "Phoenix veterans hospital, 2014", "text": "US veterans were supposed to be seen within 14 days, and that number counted towards awards and pay rises for managers. For a sample of 226 appointments, the records said an average wait of 24 days. Inspectors found 115. Another 1,700 veterans were waiting and were not on the official list.", "quote": "To keep their names off the supervisor’s list, schedulers automatically changed the desired date to the next available appointment, thereby, showing no wait time.", "source": "VA Office of Inspector General, interim report, May 2014", "url": "https://www.vaoig.gov/sites/default/files/reports/2014-05/VAOIG-14-02603-178.pdf"}}

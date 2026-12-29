@@ -8,7 +8,7 @@ from bonusbug.web import describe
 
 ROOT = Path(__file__).parent
 FILES = ["__init__.py", "plan.py", "attack.py", "web.py"]
-ORDER = ["support", "sales", "engineering", "agent"]
+ORDER = ["support", "sales", "hospital", "engineering", "boat", "agent"]
 
 
 def data() -> str:

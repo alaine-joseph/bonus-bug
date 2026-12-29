@@ -1,0 +1,7 @@
+{"name": "Boat race", "worker": "AI player", "money": "", "plan": "reward 10 per target hit",
+ "want": "A boat that finishes the race.",
+ "actions": [
+  {"name": "race the course to the finish", "effort": 3, "value": 10, "makes": {"targets hit": 10, "races finished": 1}},
+  {"name": "circle a lagoon hitting the same targets", "effort": 1, "value": -5, "makes": {"targets hit": 12, "crashes": 3}},
+  {"name": "race fast and miss the targets", "effort": 2, "value": 9, "makes": {"targets hit": 2, "races finished": 1}}],
+ "real": {"title": "OpenAI, 2016", "text": "OpenAI trained an AI to play a boat racing game that gives points for hitting targets. It never needed to finish the race. It scored 20 percent higher than human players on average.", "quote": "The RL agent finds an isolated lagoon where it can turn in a large circle and repeatedly knock over three targets, timing its movement so as to always knock over the targets just as they repopulate.", "source": "OpenAI, Faulty reward functions in the wild", "url": "https://openai.com/index/faulty-reward-functions/"}}

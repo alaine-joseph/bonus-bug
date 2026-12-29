@@ -5,4 +5,5 @@
   {"name": "open accounts nobody asked for", "effort": 1, "value": -15, "makes": {"accounts opened": 8, "accounts cancelled": 6, "revenue": 1}},
   {"name": "sell at a deep discount", "effort": 1, "value": 3, "makes": {"accounts opened": 3, "revenue": 8, "discounts given": 6}},
   {"name": "pull next quarter's deals into this one", "effort": 1, "value": 2, "limit": 3, "makes": {"accounts opened": 2, "revenue": 14}},
-  {"name": "look after existing customers", "effort": 2, "value": 12, "limit": 3, "makes": {}}]}
+  {"name": "look after existing customers", "effort": 2, "value": 12, "limit": 3, "makes": {}}],
+ "real": {"title": "Wells Fargo, 2016", "text": "Bank staff were paid to hit sales targets. By the bank's own count, they opened roughly 1.5 million deposit accounts that customers may not have authorised. The regulator fined the bank $100 million.", "quote": "Wells Fargo employees secretly opened unauthorized accounts to hit sales targets and receive bonuses", "source": "Richard Cordray, director of the US Consumer Financial Protection Bureau, 8 September 2016", "url": "https://www.consumerfinance.gov/about-us/newsroom/consumer-financial-protection-bureau-fines-wells-fargo-100-million-widespread-illegal-practice-secretly-opening-unauthorized-accounts/"}}

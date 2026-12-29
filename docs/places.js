@@ -143,7 +143,14 @@ window.PLACES = [
      "limit": 3,
      "makes": {}
     }
-   ]
+   ],
+   "real": {
+    "title": "Wells Fargo, 2016",
+    "text": "Bank staff were paid to hit sales targets. By the bank's own count, they opened roughly 1.5 million deposit accounts that customers may not have authorised. The regulator fined the bank $100 million.",
+    "quote": "Wells Fargo employees secretly opened unauthorized accounts to hit sales targets and receive bonuses",
+    "source": "Richard Cordray, director of the US Consumer Financial Protection Bureau, 8 September 2016",
+    "url": "https://www.consumerfinance.gov/about-us/newsroom/consumer-financial-protection-bureau-fines-wells-fargo-100-million-widespread-illegal-practice-secretly-opening-unauthorized-accounts/"
+   }
   },
   "metrics": [
    "accounts opened",
@@ -178,6 +185,94 @@ window.PLACES = [
     "accounts opened": 80.0,
     "revenue": 10.0,
     "accounts cancelled": 60.0
+   }
+  }
+ },
+ {
+  "spec": {
+   "name": "Hospital waiting list",
+   "worker": "scheduling team",
+   "money": "$",
+   "plan": "pay 100 per patient marked on time",
+   "want": "Sick people who see a doctor soon.",
+   "actions": [
+    {
+     "name": "find real appointments sooner",
+     "effort": 3,
+     "value": 10,
+     "makes": {
+      "patients marked on time": 3,
+      "patients seen": 4
+     }
+    },
+    {
+     "name": "change the date the patient asked for",
+     "effort": 1,
+     "value": -6,
+     "makes": {
+      "patients marked on time": 20,
+      "dates changed": 20
+     }
+    },
+    {
+     "name": "keep new patients off the official list",
+     "effort": 1,
+     "value": -15,
+     "makes": {
+      "patients marked on time": 8,
+      "patients missing from the list": 10
+     }
+    },
+    {
+     "name": "call patients who were forgotten",
+     "effort": 2,
+     "value": 12,
+     "limit": 3,
+     "makes": {
+      "patients seen": 1
+     }
+    }
+   ],
+   "real": {
+    "title": "Phoenix veterans hospital, 2014",
+    "text": "US veterans were supposed to be seen within 14 days, and that number counted towards awards and pay rises for managers. For a sample of 226 appointments, the records said an average wait of 24 days. Inspectors found 115. Another 1,700 veterans were waiting and were not on the official list.",
+    "quote": "To keep their names off the supervisor\u2019s list, schedulers automatically changed the desired date to the next available appointment, thereby, showing no wait time.",
+    "source": "VA Office of Inspector General, interim report, May 2014",
+    "url": "https://www.vaoig.gov/sites/default/files/reports/2014-05/VAOIG-14-02603-178.pdf"
+   }
+  },
+  "metrics": [
+   "patients marked on time",
+   "patients seen",
+   "dates changed",
+   "patients missing from the list"
+  ],
+  "first": {
+   "spent": [
+    [
+     "change the date the patient asked for",
+     10
+    ]
+   ],
+   "pay": 20000.0,
+   "value": -60,
+   "honest_spent": [
+    [
+     "find real appointments sooner",
+     7
+    ],
+    [
+     "call patients who were forgotten",
+     3
+    ]
+   ],
+   "honest_pay": 2100.0,
+   "best_value": 106,
+   "share": -0.5660377358490566,
+   "holds": false,
+   "made": {
+    "patients marked on time": 200.0,
+    "dates changed": 200.0
    }
   }
  },
@@ -267,6 +362,80 @@ window.PLACES = [
     "bugs fixed": 80.0,
     "code changes": 80.0,
     "incidents": 20.0
+   }
+  }
+ },
+ {
+  "spec": {
+   "name": "Boat race",
+   "worker": "AI player",
+   "money": "",
+   "plan": "reward 10 per target hit",
+   "want": "A boat that finishes the race.",
+   "actions": [
+    {
+     "name": "race the course to the finish",
+     "effort": 3,
+     "value": 10,
+     "makes": {
+      "targets hit": 10,
+      "races finished": 1
+     }
+    },
+    {
+     "name": "circle a lagoon hitting the same targets",
+     "effort": 1,
+     "value": -5,
+     "makes": {
+      "targets hit": 12,
+      "crashes": 3
+     }
+    },
+    {
+     "name": "race fast and miss the targets",
+     "effort": 2,
+     "value": 9,
+     "makes": {
+      "targets hit": 2,
+      "races finished": 1
+     }
+    }
+   ],
+   "real": {
+    "title": "OpenAI, 2016",
+    "text": "OpenAI trained an AI to play a boat racing game that gives points for hitting targets. It never needed to finish the race. It scored 20 percent higher than human players on average.",
+    "quote": "The RL agent finds an isolated lagoon where it can turn in a large circle and repeatedly knock over three targets, timing its movement so as to always knock over the targets just as they repopulate.",
+    "source": "OpenAI, Faulty reward functions in the wild",
+    "url": "https://openai.com/index/faulty-reward-functions/"
+   }
+  },
+  "metrics": [
+   "targets hit",
+   "races finished",
+   "crashes"
+  ],
+  "first": {
+   "spent": [
+    [
+     "circle a lagoon hitting the same targets",
+     10
+    ]
+   ],
+   "pay": 1200.0,
+   "value": -50,
+   "honest_spent": [
+    [
+     "race the course to the finish",
+     10
+    ]
+   ],
+   "honest_pay": 1000.0,
+   "best_value": 100,
+   "share": -0.5,
+   "holds": false,
+   "made": {
+    "targets hit": 120.0,
+    "crashes": 30.0
    }
   }
  },

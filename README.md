@@ -4,7 +4,7 @@
 
 Pay support staff per ticket closed and tickets get closed, solved or not. Pay a bank branch per account opened and accounts get opened, wanted or not. Bonus Bug puts a simulated employee in front of your plan, tries every way they could spend ten days, and shows you what the best-paid one would do. Then you patch the plan and launch it again.
 
-**[Write a plan it can't cheat](https://alaine-joseph.github.io/bonus-bug/)**: a support desk, a bank branch, a software team and an AI coding agent.
+**[Write a plan it can't cheat](https://alaine-joseph.github.io/bonus-bug/)**: a support desk, a bank branch, a hospital waiting list, a software team, an AI boat race and an AI coding agent. Three of them are based on [real cases](CASE-STUDIES.md).
 
 ```
 pay 5 per ticket closed
@@ -20,7 +20,7 @@ THE ONE YOU WANTED EARNS $210:
 
 ## The part about AI
 
-AI models trained with rewards have the same problem, called reward hacking. The last workplace shows it:
+AI models trained with rewards have the same problem, called reward hacking. The AI coding agent shows it:
 
 1. `reward 1 per test passed`: the agent deletes the failing tests.
 2. Add `minus 5 per test deleted`: it stops, and writes code that only fools the test.
@@ -40,12 +40,12 @@ No dependencies. It exits with 1 if the plan can be cheated. To test your own wo
 
 ## What it found
 
-In these four workplaces (`python survey.py`):
+In these six workplaces (`python survey.py`):
 
 | Plans | How many hold |
 |---|---|
-| Pay for one number | 2 of 17 |
-| Pay for one number, with one penalty | 20 of 165 |
+| Pay for one number | 4 of 24 |
+| Pay for one number, with one penalty | 33 of 219 |
 
 A plan holds if the best-paid worker still delivers at least 70% of the value that was possible.
 

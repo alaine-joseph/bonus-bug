@@ -36,6 +36,7 @@ label{font-weight:650;display:block;margin:0 0 6px}
 .verdict{font-weight:750;font-size:1.35rem;line-height:1.25;letter-spacing:-.02em;margin:0 0 .35em}
 .bad{color:var(--bad)}.good{color:var(--good)}
 .fix{display:block;width:100%;text-align:left;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace;background:none;color:var(--ink);border:1.5px solid var(--ink);margin:0 0 8px}
+blockquote{margin:0 0 1em;font-size:1.25rem;line-height:1.45;max-width:34em;letter-spacing:-.01em}
 small{font-size:15px;color:var(--soft)}
 section.why{border-top:3px solid var(--ink);margin-top:64px;padding-top:36px}
 footer{margin-top:40px;font-size:15px}
@@ -69,13 +70,15 @@ footer{margin-top:40px;font-size:15px}
 </div>
 </div>
 
+<section class="why" id="real" hidden></section>
+
 <section class="why">
-<h2>Why the last workplace is an AI</h2>
-<p>Many AI models are trained with rewards, and they can find loopholes just as people do. Researchers call it reward hacking. Try it here: punish the simulated agent for deleting tests and it stops deleting them. Then it writes code that only fools the test.</p>
+<h2>Why two of the workplaces are AIs</h2>
+<p>Many AI models are trained with rewards, and they can find loopholes just as people do. Researchers call it reward hacking. Try it on the AI coding agent: punish it for deleting tests and it stops. Then it writes code that only fools the test.</p>
 <p>The fix is the same in both places: measure something the worker can't easily fake, and look for the cheat before you launch.</p>
 </section>
 <footer>
-<p>The workplaces and their numbers are invented. The program tries every way to spend ten days in them, so it can show that a plan can be cheated. It can't prove that a real plan is safe.</p>
+<p>The numbers in every workplace are invented, including the three based on real cases. The program tries every way to spend ten days in them, so it can show that a plan can be cheated. It can't prove that a real plan is safe.</p>
 <p><a href="https://github.com/alaine-joseph/bonus-bug">Code, method and limits</a>. Built by <a href="https://github.com/alaine-joseph">Alaine Joseph</a>.</p>
 </footer>
 </main>
@@ -97,7 +100,8 @@ function result(r){const v=$('verdict'),w=PLACES[n].spec.worker;v.replaceChildre
 function open_(i){if(busy)return;drafts[n]=$('plan').value||drafts[n];n=i;const p=PLACES[n];
  [...$('tabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
  $('name').textContent=p.spec.name;$('want').textContent='What you want: '+p.spec.want[0].toLowerCase()+p.spec.want.slice(1);$('plan').value=drafts[n];$('hints').replaceChildren();
- $('metrics').replaceChildren(...p.metrics.map(m=>{const l=el('li'),b=el('button','',m);b.setAttribute('aria-label','Add a rule about '+m);b.onclick=()=>{const t=$('plan');t.value=t.value.trimEnd()+'\npay 1 per '+m.split(' ').map(w=>w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w).join(' ');t.focus()};l.append(b);return l}));
+ $('metrics').replaceChildren(...p.metrics.map(m=>{const l=el('li'),b=el('button','',m);b.setAttribute('aria-label','Add a rule about '+m);b.onclick=()=>{const t=$('plan');t.value=t.value.trimEnd()+'\npay 1 per '+m.replace(/\b(\w+(?:sh|ch|ss|x))es\b|\b(\w*[^\Ws])s\b/g,(_,a,b)=>a||b);t.focus()};l.append(b);return l}));
+ const R=p.spec.real,box=$('real');box.hidden=!R;if(R){const a=el('a','',R.source);a.href=R.url;const f=el('p');f.append(a);box.replaceChildren(el('h2','','This happened: '+R.title),el('p','',R.text),el('blockquote','','“'+R.quote+'”'),f)}
  result(results[n])}
 PLACES.forEach((p,i)=>{const b=el('button','',p.spec.name);b.onclick=()=>open_(i);$('tabs').append(b)});
 $('plan').value=drafts[0];open_(0);
